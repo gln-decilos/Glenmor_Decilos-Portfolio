@@ -1,233 +1,208 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-    ArrowLeftIcon,
-    ArrowRightIcon,
-    ArrowUpRightIcon,
-    FolderKanbanIcon,
-} from "lucide-react";
+import { ArrowUpRightIcon, FolderKanbanIcon } from "lucide-react";
 import { projects } from "../data/projects";
 import Reveal from "../components/reveal";
 import HoverGrid from "../components/hover-grid";
 
-export default function ProjectsSection() {
-    const [activeIndex, setActiveIndex] = useState(0);
+/* ── Hand-drawn doodles (only these are "sketched"; cards stay clean) ──────── */
 
-    const project = projects[activeIndex];
-
-    if (!project) return null;
-
-    const goToPrevious = () =>
-        setActiveIndex((index) => (index - 1 + projects.length) % projects.length);
-
-    const goToNext = () =>
-        setActiveIndex((index) => (index + 1) % projects.length);
-
-    const image = project.image ?? "";
-    const tags = project.tags ?? [];
-    const detailHref = `/projects/${project.slug}`;
-    const category = project.category ?? "Project";
-    const year = project.year ?? "";
-    const total = String(projects.length).padStart(2, "0");
-    const current = String(activeIndex + 1).padStart(2, "0");
-
+/** Wobbles every stroke a little so the doodles look drawn by hand. */
+function DoodleFilter() {
     return (
-        <section
-            id="projects"
-            className="relative isolate scroll-m-28 py-14 sm:py-20 lg:py-28"
-        >
+        <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+            <filter id="doodle-rough" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </svg>
+    );
+}
+
+type DoodleKind = "flower" | "flower6" | "daisy" | "squiggle" | "spiral" | "star";
+
+/** One petal as a loose loop; length/width vary so no two petals match. */
+const petal = (len: number, wide: number) =>
+    `M50 50 C ${50 - wide} ${50 - len * 0.45}, ${50 - wide * 0.7} ${50 - len}, 50 ${50 - len - 2} C ${50 + wide * 0.8} ${50 - len}, ${50 + wide} ${50 - len * 0.45}, 50 50`;
+
+const PETAL_LENGTHS = [38, 34, 40, 33, 37, 41, 35, 39];
+
+function Doodle({ kind, className = "", delay = 0 }: { kind: DoodleKind; className?: string; delay?: number }) {
+    const common = {
+        viewBox: "0 0 100 100",
+        "aria-hidden": true,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 3.2,
+        strokeLinecap: "round" as const,
+        strokeLinejoin: "round" as const,
+        className: `doodle ${className}`,
+        style: { animationDelay: `${delay}s` },
+    };
+
+    if (kind === "flower" || kind === "flower6") {
+        const petals = kind === "flower" ? 8 : 6;
+        return (
+            <svg {...common}>
+                {Array.from({ length: petals }).map((_, i) => (
+                    <path
+                        key={i}
+                        d={petal(PETAL_LENGTHS[i % PETAL_LENGTHS.length], 9 + (i % 3))}
+                        transform={`rotate(${(360 / petals) * i + (i % 2 ? 2 : -2)} 50 50)`}
+                    />
+                ))}
+                <path d="M43 49 C 43 42, 57 41, 58 50 C 58 58, 44 59, 43 49" />
+            </svg>
+        );
+    }
+    if (kind === "daisy") {
+        // round, puffy petals around a hollow center
+        return (
+            <svg {...common}>
+                {Array.from({ length: 6 }).map((_, i) => (
+                    <path key={i} d="M50 34 C 38 30, 36 12, 50 10 C 64 12, 62 30, 50 34" transform={`rotate(${60 * i + (i % 2 ? 3 : -3)} 50 50)`} />
+                ))}
+                <path d="M42 50 C 42 41, 58 41, 58 50 C 58 59, 42 59, 42 50" />
+                <path d="M47 50 C 47 47, 53 47, 53 50" />
+            </svg>
+        );
+    }
+    if (kind === "squiggle")
+        return (
+            <svg {...common}>
+                <path d="M6 52 C 14 28, 26 28, 32 50 S 48 74, 56 50 S 74 26, 82 50 S 92 66, 95 48" />
+            </svg>
+        );
+    if (kind === "spiral")
+        return (
+            <svg {...common}>
+                <path d="M50 50 C 50 44, 58 44, 58 52 C 58 62, 42 64, 40 50 C 38 34, 62 28, 68 48 C 74 70, 40 78, 30 52 C 22 28, 56 14, 76 32 C 90 44, 86 66, 72 76" />
+            </svg>
+        );
+    return (
+        <svg {...common}>
+            <path d="M50 9 L61 37 L91 40 L68 59 L76 90 L50 73 L24 90 L32 59 L9 40 L39 37 Z" />
+        </svg>
+    );
+}
+
+/** Small project logos shown on the card's top-right. Add / swap files here. */
+const PROJECT_LOGOS: Record<string, string> = {
+    livelihub: "/logo-designs/livelihub-logo.png",
+    moneypulse: "/logo-designs/moneypulse-logo.png",
+    pawcheck: "/logo-designs/pawcheck-logo.png",
+    readbee: "/logo-designs/readbee-logo.png",
+    // wress: "/logo-designs/wress-logo.png", // no WRESS logo yet, shows its initials
+};
+
+const LIME = "text-[#6B9309] dark:text-[#AFCB63]";
+const GOLD = "text-[#9B8E2F] dark:text-[#D9C95A]";
+
+export default function ProjectsSection() {
+    return (
+        <section id="projects" className="relative isolate scroll-m-28 py-12 sm:py-16 lg:py-20">
             <HoverGrid />
-            <div className="section-shell">
-                {/* ── Header ───────────────────────────────────────────── */}
-                <Reveal>
-                    <div className="mb-8 flex min-w-0 flex-col justify-between gap-5 sm:mb-10 sm:gap-6 md:flex-row md:items-end lg:mb-12">
-                        <div>
-                            <span className="inline-flex items-center gap-2 rounded-full border border-[#39452A] bg-[#26301A] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#DDE7B7] shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#EFEDE6]/[0.045] dark:text-[#DDE7B7]">
-                                <FolderKanbanIcon className="h-3.5 w-3.5" />
-                                Selected work
-                            </span>
+            <DoodleFilter />
 
-                            <h2 className="mt-5 max-w-3xl text-3xl font-bold leading-[0.98] tracking-[-0.065em] text-zinc-950 [overflow-wrap:anywhere] sm:mt-6 sm:text-4xl md:text-5xl lg:text-6xl dark:text-[#EFEDE6]">
-                                A Collection of<span className="accent-heading"> Projects</span>
-                            </h2>
-                        </div>
+            <div className="section-shell relative">
+                {/* Soft glows sit behind the glass cards so the blur is visible */}
+                <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-40 h-72 w-72 -translate-x-[120%] rounded-full bg-[#AFCB63]/25 blur-3xl dark:bg-[#AFCB63]/12" />
+                <div aria-hidden="true" className="pointer-events-none absolute right-1/2 top-[55%] h-72 w-72 translate-x-[130%] rounded-full bg-[#C9B94A]/20 blur-3xl dark:bg-[#C9B94A]/10" />
 
-                        <p className="max-w-md text-sm leading-6 text-zinc-600 sm:text-[0.96rem] sm:leading-7 md:text-right dark:text-[#EFEDE6]/70">
-                            A curated selection of products, experiments and client
-                            work — each one focused on clarity, performance and
-                            craft.
-                        </p>
-                    </div>
-                </Reveal>
-
-                <div className="mb-4 flex items-center justify-end gap-3 sm:mb-5 sm:gap-4">
-                    <span className="font-mono text-sm tabular-nums text-zinc-500 dark:text-[#EFEDE6]/55">
-                        <span className="font-semibold text-zinc-950 dark:text-[#EFEDE6]">{current}</span>
-                        <span className="mx-1">/</span>{total}
-                    </span>
-                    <div className="flex items-center gap-2">
-                        <button type="button" onClick={goToPrevious} aria-label="Previous project" className="grid size-10 place-items-center rounded-full border border-black/10 text-zinc-700 transition hover:bg-zinc-950 hover:text-[#EFEDE6] dark:border-white/10 dark:text-zinc-200 dark:hover:bg-[#EFEDE6] dark:hover:text-zinc-950">
-                            <ArrowLeftIcon className="h-4 w-4" />
-                        </button>
-                        <button type="button" onClick={goToNext} aria-label="Next project" className="grid size-10 place-items-center rounded-full border border-black/10 text-zinc-700 transition hover:bg-zinc-950 hover:text-[#EFEDE6] dark:border-white/10 dark:text-zinc-200 dark:hover:bg-[#EFEDE6] dark:hover:text-zinc-950">
-                            <ArrowRightIcon className="h-4 w-4" />
-                        </button>
-                    </div>
+                {/* Hand-drawn doodles beside the cards (wide screens only) */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
+                    <Doodle kind="flower" delay={0} className={`absolute -left-8 -top-8 size-24 ${LIME}`} />
+                    <Doodle kind="daisy" delay={0.6} className={`absolute -right-6 top-[6%] size-24 rotate-12 ${GOLD}`} />
+                    <Doodle kind="squiggle" delay={2} className={`absolute left-0 top-[34%] h-12 w-24 ${LIME}`} />
+                    <Doodle kind="star" delay={0.9} className={`absolute right-2 top-[44%] size-10 -rotate-6 ${LIME}`} />
+                    <Doodle kind="spiral" delay={1.6} className={`absolute -left-2 top-[70%] size-16 ${GOLD}`} />
+                    <Doodle kind="flower6" delay={1.1} className={`absolute -right-5 top-[78%] size-20 rotate-12 ${LIME}`} />
                 </div>
 
-                {/* ── Main stage ───────────────────────────────────────── */}
-                <Reveal delay={100}>
-                    <div className="grid min-w-0 grid-cols-1 items-start gap-7 sm:gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-8 xl:gap-10">
-                        {/* Project details */}
-                        <div className="flex min-w-0 flex-col lg:col-span-5">
-                            <div aria-live="polite">
-                                <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
-                                    <span>{category}</span>
-                                    {year && (
-                                        <>
-                                            <span
-                                                aria-hidden="true"
-                                                className="h-1 w-1 rounded-full bg-neutral-300 dark:bg-neutral-700"
-                                            />
-                                            <span>{year}</span>
-                                        </>
-                                    )}
-                                </div>
-
-                                <h3 className="mt-3 text-2xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:mt-4 sm:text-3xl dark:text-white">
-                                    {project.title}
-                                </h3>
-
-                                {project.description && (
-                                    <p className="mt-3 text-sm leading-6 text-neutral-600 sm:mt-4 sm:text-base sm:leading-relaxed dark:text-neutral-400">
-                                        {project.description}
-                                    </p>
-                                )}
-
-                                {tags.length > 0 && (
-                                    <div className="mt-5 flex flex-wrap gap-2 sm:mt-6">
-                                        {tags.map((tag) => (
-                                            <span
-                                                key={tag}
-                                                className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                )}
-
-                                <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
-                                    <Link
-                                        to={detailHref}
-                                        className="group/cta inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-neutral-900 px-5 py-3 text-sm font-medium text-white sm:px-6 transition duration-200 hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
-                                    >
-                                        View case study
-                                        <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
-                                    </Link>
-                                </div>
-                            </div>
+                <div className="relative z-10 mx-auto max-w-4xl">
+                    {/* ── Title card (same style as About Myself) ──────── */}
+                    <Reveal>
+                        <div className="projects-title-card">
+                            <span className="projects-title-chip">
+                                <FolderKanbanIcon className="size-3" />
+                                Selected work
+                            </span>
+                            <h2>A Collection of Projects</h2>
                         </div>
+                    </Reveal>
 
-                        {/* Project preview */}
-                        <div className="flex min-w-0 flex-col lg:col-span-7">
-                            <Link
-                                to={detailHref}
-                                className="group relative block min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-100 ring-1 ring-neutral-900/5 transition duration-300 hover:ring-neutral-900/15 dark:bg-neutral-900 dark:ring-white/10 dark:hover:ring-white/20"
-                            >
-                                <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]">
-                                    {image ? (
-                                        <img
-                                            key={image}
-                                            src={image}
-                                            alt={project.title}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.04]"
-                                        />
-                                    ) : (
-                                        <div className="flex h-full w-full items-center justify-center text-sm text-neutral-400">
-                                            No preview available
-                                        </div>
-                                    )}
-                                </div>
+                    {/* ── Glass project cards: all listed, equal height, no pagination ── */}
+                    <div className="mt-6 flex flex-col gap-4 sm:mt-8 sm:gap-5">
+                        {projects.map((project, index) => {
+                            const detailHref = `/projects/${project.slug}`;
+                            const tags = project.tags ?? [];
+                            const name = project.shortTitle ?? project.title;
 
-                                {/* Gradient scrim */}
-                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-black/0 opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
+                            return (
+                                <Reveal key={project.slug} delay={Math.min(index, 3) * 80}>
+                                    <article className="work-card group">
+                                        <Link to={detailHref} aria-label={`Open ${name}`} className="work-card-media">
+                                            {project.image ? (
+                                                <img
+                                                    src={project.image}
+                                                    alt={project.title}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    className="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.04]"
+                                                />
+                                            ) : (
+                                                <div className="absolute inset-0 grid place-items-center text-sm text-zinc-400">
+                                                    No preview available
+                                                </div>
+                                            )}
+                                        </Link>
 
-                                {/* Index badge */}
-                                <div className="absolute left-3 top-3 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-md sm:left-5 sm:top-5 sm:px-3 sm:text-xs">
-                                    {current} / {total}
-                                </div>
-
-                                {/* Hover affordance */}
-                                <div className="absolute right-3 top-3 flex h-9 w-9 sm:right-5 sm:top-5 sm:h-11 sm:w-11 translate-y-1 items-center justify-center rounded-full bg-white/95 text-neutral-900 opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                                    <ArrowUpRightIcon className="h-4 w-4" />
-                                </div>
-
-                                {/* Bottom meta */}
-                                {tags.length > 0 && (
-                                    <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5 sm:inset-x-5 sm:bottom-5 sm:gap-2">
-                                        {tags.slice(0, 4).map((tag) => (
-                                            <span
-                                                key={tag}
-                                                className="rounded-full bg-white/12 px-2 py-1 text-[10px] sm:px-2.5 sm:text-[11px] font-medium text-white ring-1 ring-inset ring-white/25 backdrop-blur-md"
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                )}
-                            </Link>
-
-                            {/* ── Thumbnail rail ───────────────────────────────────── */}
-                            {projects.length > 1 && (
-                                <Reveal delay={160}>
-                                    <div className="-mx-1 mt-4 max-w-full overflow-x-auto px-1 pt-1 pb-3 sm:mt-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                                        <div className="flex w-max gap-2.5 sm:gap-3">
-                                            {projects.map((item, index) => {
-                                                const isActive = index === activeIndex;
-                                                const thumb = item.image ?? "";
-
-                                                return (
-                                                    <button
-                                                        key={item.slug}
-                                                        type="button"
-                                                        onClick={() => setActiveIndex(index)}
-                                                        aria-label={`Show ${item.title}`}
-                                                        aria-current={isActive ? "true" : undefined}
-                                                        className={`group relative shrink-0 overflow-hidden rounded-xl border-2 transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 ${
-                                                            isActive
-                                                                ? "border-neutral-900 dark:border-white"
-                                                                : "border-transparent opacity-60 hover:opacity-100"
-                                                        }`}
-                                                    >
-                                                        <div className="h-16 w-24 sm:h-20 sm:w-28">
-                                                            {thumb ? (
-                                                                <img
-                                                                    src={thumb}
-                                                                    alt=""
-                                                                    loading="lazy"
-                                                                    className="h-full w-full object-cover"
-                                                                />
-                                                            ) : (
-                                                                <div className="h-full w-full bg-neutral-200 dark:bg-neutral-800" />
-                                                            )}
-                                                        </div>
-
-                                                        {isActive && (
-                                                            <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/40" />
+                                        <div className="work-card-body">
+                                            <div className="flex items-start justify-between gap-3">
+                                                <div className="min-w-0">
+                                                    <h3 className="work-card-title">{name}</h3>
+                                                    <p className="accent-heading mt-1 truncate text-sm font-extrabold uppercase tracking-wide">
+                                                        {project.category}
+                                                        {project.year && (
+                                                            <span className="ml-2 font-mono text-[0.68rem] font-medium tracking-[0.1em] text-zinc-500 dark:text-[#EFEDE6]/50">
+                                                                · {project.year}
+                                                            </span>
                                                         )}
-                                                    </button>
-                                                );
-                                            })}
+                                                    </p>
+                                                </div>
+                                                <Link to={detailHref} aria-label={`${name} logo — open case study`} className="work-card-logo">
+                                                    {PROJECT_LOGOS[project.slug] ? (
+                                                        <img src={PROJECT_LOGOS[project.slug]} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                                                    ) : (
+                                                        <span aria-hidden="true">{name.slice(0, 2)}</span>
+                                                    )}
+                                                </Link>
+                                            </div>
+
+                                            {project.description && <p className="work-card-desc">{project.description}</p>}
+
+                                            {tags.length > 0 && (
+                                                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                                                    {tags.slice(0, 5).map((tag) => (
+                                                        <span key={tag} className="work-card-tag">
+                                                            {tag}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            )}
+
+                                            <div className="mt-auto pt-4">
+                                                <Link to={detailHref} className="work-card-cta group/cta">
+                                                    View project
+                                                    <ArrowUpRightIcon className="size-3.5 transition-transform duration-200 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
+                                                </Link>
+                                            </div>
                                         </div>
-                                    </div>
+                                    </article>
                                 </Reveal>
-                            )}
-                        </div>
+                            );
+                        })}
                     </div>
-                </Reveal>
+                </div>
             </div>
         </section>
     );

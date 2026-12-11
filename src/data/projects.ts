@@ -51,7 +51,7 @@ export const projects: Project[] = [
         year: "2025 - Present",
         status: "Tech Transfer Training at DepEd Nasugbu",
         tags: ["PHP", "React", "Tailwind", "Laravel", "Supabase"],
-        image: "/projects/readbee.png",
+        image: "/projects/readbee-cover.jpeg",
         coverAccent: "from-green-100 via-emerald-50 to-white dark:from-cyan-950/50 dark:via-zinc-950 dark:to-zinc-950",
         overview: [
             "ReadBee is a capstone project that is currently undergoing tech transfer training at the Department of Education (DepEd) in the 1st District of Batangas. The system is designed to revolutionize how oral reading assessments are conducted in elementary schools.",
@@ -125,7 +125,7 @@ export const projects: Project[] = [
         year: "2026",
         status: "Completed",
         tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "PHP", "MySQL"],
-        image: "/projects/livelihub.png",
+        image: "/projects/livelihub-cover.png",
         coverAccent: "from-lime-100 via-green-50 to-white dark:from-emerald-950/40 dark:via-zinc-950 dark:to-zinc-950",
         overview: [
             "LiveliHub is an institutional project assigned by Batangas State University – ARASOF Nasugbu for the Taal Building – Livelihood Training Center. It was developed to provide a centralized platform for managing event reservations, facility usage, and activity schedules.",
@@ -172,7 +172,7 @@ export const projects: Project[] = [
         year: "2025",
         status: "Completed",
         tags: ["React", "Tailwind", "Python", "PostgreSQL"],
-        image: "/projects/wress.png",
+        image: "/projects/wress-cover.png",
         coverAccent: "from-sky-100 via-cyan-50 to-white dark:from-sky-950/40 dark:via-zinc-950 dark:to-zinc-950",
         overview: [
             "WRESS was my internship project at the Department of Science and Technology – Advanced Science and Technology Institute (DOST-ASTI) under the Computer Software Division. I was assigned as a Software Engineer to develop a draft version of WRESS using an MVP approach.",
@@ -226,7 +226,7 @@ export const projects: Project[] = [
         year: "2024",
         status: "Academic project",
         tags: ["HTML", "CSS", "PHP", "Laravel", "JavaScript", "MySQL"],
-        image: "/projects/moneypulse.png",
+        image: "/projects/moneypulse-cover.png",
         coverAccent: "from-emerald-100 via-teal-50 to-white dark:from-teal-950/40 dark:via-zinc-950 dark:to-zinc-950",
         overview: [
             "MoneyPulse was developed as an academic project for our System Quality Assurance course. It focuses on building a secure online banking system that improves the flow of user registration, account activation, transactions, and account monitoring for both customers and bank staff.",
@@ -282,7 +282,7 @@ export const projects: Project[] = [
         year: "2025",
         status: "Completed",
         tags: ["HTML", "CSS", "JavaScript", "PHP", "CodeIgniter 4", "MySQL"],
-        image: "/projects/pawcheck.png",
+        image: "/projects/pawcheck-cover.png",
         coverAccent: "from-orange-100 via-amber-50 to-white dark:from-orange-950/35 dark:via-zinc-950 dark:to-zinc-950",
         overview: [
             "PawCheck is an academic project developed for Ysabel Veterinary Services to digitize clinic operations and make daily workflows easier for staff and clients. The system focuses on managing pet profiles, appointments, medical records, and client interactions in one organized platform.",

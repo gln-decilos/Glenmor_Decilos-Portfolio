@@ -78,7 +78,7 @@ export default function AboutSection() {
                     <div className="about-intro-card">
                         <h3>ABOUT<br />MYSELF</h3>
                         <p>
-                            I am <strong>Glenmor A. Decilos,</strong> a creative professional, skilled at
+                            I am <strong>Glenmor A. Decilos,</strong> a creative, skilled at
                             transforming ideas into aesthetically pleasing, creative functional designs and
                             digital experiences. I am passionate about merging art and technology to exceed
                             creative boundaries and achieve both <strong>visual excellence and user satisfaction.</strong>

@@ -509,3 +509,191 @@
         .about-feature-portrait { transition: none; }
     }
 }
+
+
+/* Projects: compact title card + clean glass project cards */
+@layer components {
+    /* Same look as the About Myself card: green, black outline, gradient title */
+    .projects-title-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .65rem;
+        padding: clamp(.9rem, 2.2vw, 1.25rem) clamp(1.1rem, 3vw, 2rem);
+        border: 2px solid #000;
+        border-radius: 1.35rem;
+        background: linear-gradient(135deg, #3E620C 0%, #2F4D08 55%, #263E06 100%);
+        color: #F3EBCB;
+        text-align: center;
+        box-shadow: var(--shadow);
+    }
+
+    .projects-title-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        padding: .22rem .8rem;
+        border: 1px solid rgba(243, 235, 203, .28);
+        border-radius: 999px;
+        background: rgba(243, 235, 203, .08);
+        color: #DDE7B7;
+        font-size: .64rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+    }
+
+    .projects-title-card h2 {
+        background: linear-gradient(105deg, #C8DB8A 0%, #FFF8B9 52%, #AFCB63 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+        font-weight: 950;
+        letter-spacing: -.065em;
+        line-height: .9;
+        text-transform: uppercase;
+    }
+
+    /* Glass card */
+    .work-card {
+        display: grid;
+        grid-template-columns: 1fr;
+        overflow: hidden;
+        border: 1px solid rgba(27, 33, 22, .16);
+        border-radius: 1.5rem;
+        background: rgba(255, 253, 247, .5);
+        -webkit-backdrop-filter: blur(18px) saturate(1.25);
+        backdrop-filter: blur(18px) saturate(1.25);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 14px 34px rgba(43, 55, 22, .12);
+        transition: transform .3s ease, border-color .3s ease;
+    }
+    .work-card:hover { transform: translateY(-3px); border-color: rgba(85, 130, 3, .45); }
+    .dark .work-card {
+        border-color: rgba(239, 237, 230, .13);
+        background: rgba(239, 237, 230, .055);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 16px 40px rgba(0, 0, 0, .32);
+    }
+    .dark .work-card:hover { border-color: rgba(200, 219, 138, .35); }
+
+    .work-card-media {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: rgba(27, 33, 22, .08);
+    }
+    .dark .work-card-media { background: rgba(0, 0, 0, .25); }
+
+    .work-card-body {
+        display: flex;
+        flex-direction: column;
+        min-height: 18rem;
+        overflow: hidden;
+        padding: 1.15rem 1.15rem 1.3rem;
+    }
+
+    .work-card-title {
+        color: #1B1D1A;
+        font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+        font-weight: 950;
+        letter-spacing: -.05em;
+        line-height: 1;
+        overflow-wrap: anywhere;
+    }
+    .dark .work-card-title { color: #EFEDE6; }
+
+    .work-card-desc {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        margin-top: .75rem;
+        color: #3F4637;
+        font-size: .82rem;
+        line-height: 1.55;
+    }
+    .dark .work-card-desc { color: rgba(239, 237, 230, .72); }
+
+    /* Small logo slot, top-right of each card */
+    .work-card-logo {
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: .25rem;
+        overflow: hidden;
+        border: 1px solid rgba(27, 33, 22, .18);
+        border-radius: .8rem;
+        background: rgba(255, 255, 255, .55);
+        color: #3E620C;
+        font-size: .8rem;
+        font-weight: 900;
+        letter-spacing: -.02em;
+        text-transform: uppercase;
+        transition: transform .2s ease, border-color .2s ease;
+    }
+    .work-card-logo:hover { transform: scale(1.08); border-color: rgba(85, 130, 3, .5); }
+    .dark .work-card-logo { border-color: rgba(239, 237, 230, .18); background: rgba(239, 237, 230, .08); color: #C8DB8A; }
+
+    .work-card-tag {
+        padding: .15rem .6rem;
+        border: 1px solid rgba(27, 33, 22, .14);
+        border-radius: 999px;
+        background: rgba(27, 33, 22, .04);
+        color: #3B4232;
+        font-size: .68rem;
+        font-weight: 500;
+    }
+    .dark .work-card-tag {
+        border-color: rgba(239, 237, 230, .14);
+        background: rgba(239, 237, 230, .05);
+        color: #DDE0CF;
+    }
+
+    .work-card-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        min-height: 2.3rem;
+        padding: .5rem 1.15rem;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #1B2116, #2B341D);
+        color: #EFEDE6;
+        font-size: .78rem;
+        font-weight: 600;
+        transition: background .3s ease, transform .2s ease;
+    }
+    .work-card-cta:hover { background: linear-gradient(90deg, #385702, #6A9408); transform: scale(1.04); }
+    .dark .work-card-cta { background: linear-gradient(90deg, #8EAD2E, #FFF8B9); color: #1B1D1A; }
+    .dark .work-card-cta:hover { background: linear-gradient(90deg, #AFCB63, #FFF8B9); }
+
+    /* Every card is the same height */
+    @media (min-width: 768px) {
+        .work-card { grid-template-columns: 1.25fr 1fr; height: 18rem; }
+        .work-card-media {
+            aspect-ratio: auto;
+            height: 100%;
+            border-radius: 0 1.75rem 1.75rem 0;
+            border-right: 1px solid rgba(27, 33, 22, .14);
+        }
+        .dark .work-card-media { border-right-color: rgba(239, 237, 230, .12); }
+        .work-card-body { min-height: 0; padding: 1.3rem 1.5rem 1.3rem 1.6rem; }
+    }
+}
+
+/* Hand-drawn doodles beside the project cards */
+.doodle {
+    filter: url(#doodle-rough);
+    animation: doodle-float 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes doodle-float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .doodle { animation: none; }
+}
