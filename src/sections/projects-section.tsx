@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { projects } from "../data/projects";
 import Reveal from "../components/reveal";
+import HoverGrid from "../components/hover-grid";
 
 export default function ProjectsSection() {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -33,8 +34,9 @@ export default function ProjectsSection() {
     return (
         <section
             id="projects"
-            className="scroll-m-28 py-14 sm:py-20 lg:py-28"
+            className="relative isolate scroll-m-28 py-14 sm:py-20 lg:py-28"
         >
+            <HoverGrid />
             <div className="section-shell">
                 {/* ── Header ───────────────────────────────────────────── */}
                 <Reveal>

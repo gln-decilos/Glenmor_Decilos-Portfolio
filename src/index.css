@@ -310,3 +310,202 @@
     .reveal { opacity: 1; transform: none; }
 }
 
+
+
+/* Figma-inspired About composition */
+@layer components {
+    .about-figma-section {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+        background: var(--canvas);
+    }
+
+    .about-figma-shell {
+        width: min(100% - 2rem, 46rem);
+        margin-inline: auto;
+        position: relative;
+    }
+
+    .about-portrait-stage {
+        position: relative;
+        isolation: isolate;
+        width: min(100%, 34rem);
+        aspect-ratio: 43 / 39;
+        container-type: inline-size;
+        margin-inline: auto;
+    }
+
+    .about-back-title {
+        position: absolute;
+        z-index: -2;
+        top: 0;
+        left: 50%;
+        width: 100%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: color-mix(in srgb, var(--muted) 18%, var(--canvas));
+        font-size: 12.9cqw;
+        font-weight: 950;
+        letter-spacing: -0.065em;
+        line-height: .82;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .about-arch {
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        bottom: 0;
+        width: min(72%, 31rem);
+        height: 67%;
+        transform: translateX(-50%);
+        border: 2px solid color-mix(in srgb, var(--ink) 38%, transparent);
+        border-bottom: 0;
+        border-radius: 999px 999px 0 0;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 60%, transparent), transparent 88%);
+        box-shadow: 0 0 2.2rem color-mix(in srgb, var(--ink) 10%, transparent);
+    }
+
+    .about-feature-portrait {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        bottom: 0;
+        width: min(80%, 50rem);
+        height: 99%;
+        transform: translateX(-50%);
+        object-fit: contain;
+        object-position: center bottom;
+        filter: drop-shadow(0 1rem 1.25rem rgba(0, 0, 0, .12));
+        -webkit-mask-image: linear-gradient(to bottom, black 0%, black 86%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 0%, black 86%, transparent 100%);
+    }
+
+    /* SVG uses the same fixed 700 x 620 viewBox at every breakpoint.
+       Do not change its inset independently: that would distort its arch alignment. */
+    .about-orbit-lines {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+    }
+
+    .about-orbit-lines path {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .about-orbit-orange path {
+        stroke: var(--accent-strong);
+        stroke-width: 2.7;
+    }
+
+    .about-orbit-lime path {
+        stroke: color-mix(in srgb, var(--accent) 58%, var(--canvas));
+        stroke-width: 2.7;
+    }
+
+    .about-orbit-muted path {
+        stroke: color-mix(in srgb, var(--muted) 24%, transparent);
+        stroke-width: 2.5;
+    }
+
+    .about-intro-wrap { position: relative; z-index: 3; margin-top: -1px; }
+    .about-intro-card {
+        display: grid;
+        grid-template-columns: minmax(12rem, .8fr) 1.6fr;
+        align-items: center;
+        gap: clamp(1.25rem, 4vw, 2.5rem);
+        min-height: 11rem;
+        padding: clamp(1.25rem, 3.5vw, 2.25rem) clamp(1.25rem, 4vw, 2.75rem);
+        border: 2px solid #000;
+        border-radius: 1.35rem;
+        background: linear-gradient(135deg, #3E620C 0%, #2F4D08 55%, #263E06 100%);
+        color: #F3EBCB;
+        box-shadow: var(--shadow);
+    }
+
+    .about-intro-card h3 {
+        background: linear-gradient(105deg, #C8DB8A 0%, #FFF8B9 52%, #AFCB63 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+        font-weight: 950;
+        letter-spacing: -.065em;
+        line-height: .84;
+    }
+
+    .about-intro-card p {
+        max-width: 39rem;
+        color: #F3EBCB;
+        font-size: clamp(.82rem, 1.1vw, .92rem);
+        font-weight: 500;
+        line-height: 1.55;
+    }
+
+    .about-intro-card p strong {
+        color: #FFF8B9;
+        font-weight: 750;
+    }
+
+    .about-tools-wrap { position: relative; z-index: 2; }
+    .about-tools {
+        display: flex;
+        min-height: 3.5rem;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(1rem, 3vw, 2.2rem);
+        padding: .7rem 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 1.2rem;
+        background: color-mix(in srgb, var(--surface) 88%, var(--accent-soft));
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+    }
+
+    .about-tool {
+        display: inline-flex;
+        min-width: 2.2rem;
+        min-height: 2.2rem;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        line-height: 1;
+        transition: color .2s ease, transform .2s ease;
+    }
+
+    .about-tool svg { width: 1.35rem; height: 1.35rem; }
+    .about-tool:hover { color: var(--accent-strong); transform: translateY(-2px); }
+
+    @media (max-width: 640px) {
+        .about-figma-section { padding-top: 3.5rem; }
+        .about-figma-shell { width: min(100% - 1.25rem, 34rem); }
+        .about-intro-card {
+            grid-template-columns: 1fr;
+            gap: .9rem;
+            min-height: 0;
+            padding: 1.25rem 1.1rem;
+            border-radius: 1.1rem;
+        }
+        .about-intro-card h3 { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+        .about-intro-card p { font-size: .85rem; }
+        .about-tools { gap: .85rem 1.2rem; min-height: 3.25rem; padding: .6rem; }
+        .about-orbit-lines path { vector-effect: non-scaling-stroke; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .about-feature-portrait { transition: none; }
+    }
+}

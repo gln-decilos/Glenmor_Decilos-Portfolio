@@ -1,9 +1,11 @@
 import { ArrowRightIcon } from "lucide-react";
 import Reveal from "../components/reveal";
+import HoverGrid from "../components/hover-grid";
 
 export default function HeroSection() {
     return (
-        <section id="home" className="scroll-m-28 pt-32 pb-20 sm:pb-24">
+        <section id="home" className="relative isolate scroll-m-28 pt-32 pb-20 sm:pb-24">
+            <HoverGrid />
             <div className="section-shell relative flex flex-col items-center justify-center text-center">
                 <Reveal>
                     <div className="flex flex-col items-center justify-center gap-6 md:flex-row md:gap-10">

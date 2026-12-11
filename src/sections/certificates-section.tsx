@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRightIcon, BadgeCheckIcon, Building2Icon, CalendarDaysIcon, XIcon } from "lucide-react";
 import Reveal from "../components/reveal";
+import HoverGrid from "../components/hover-grid";
 
 type Certificate = {
     title: string;
@@ -139,7 +140,8 @@ export default function CertificatesSection() {
 
     return (
         <>
-            <section id="certificates" className="scroll-m-28 py-20 sm:py-28">
+            <section id="certificates" className="relative isolate scroll-m-28 py-20 sm:py-28">
+                <HoverGrid />
                 <div className="section-shell">
                     <Reveal className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 sm:flex-row sm:items-end">
     <div>
