@@ -112,11 +112,11 @@ export default function ContactSection() {
             <div aria-hidden="true" className="absolute inset-0 -z-20">
                 <div className="absolute inset-0 bg-[#141711]" />
 
-                <div className="absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#3E620C]/60 blur-[130px]" />
+                <div className="drift absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#3E620C]/60 blur-[130px]" />
 
                 <div className="absolute left-[30%] top-[8%] size-[42rem] rounded-full bg-[#6B7F20]/40 blur-[150px]" />
 
-                <div className="absolute -right-44 top-[12%] size-[38rem] rounded-full bg-[#9B8E2F]/40 blur-[145px]" />
+                <div className="drift absolute -right-44 top-[12%] size-[38rem] rounded-full bg-[#9B8E2F]/40 blur-[145px]" />
 
                 <div className="absolute bottom-[-20rem] left-[12%] size-[50rem] rounded-full bg-[#202716]/75 blur-[175px]" />
 

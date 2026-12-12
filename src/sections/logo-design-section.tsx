@@ -45,7 +45,7 @@ export default function LogoDesignSection() {
             <div aria-hidden="true" className="absolute inset-0 -z-20">
                 <div className="absolute inset-0 bg-[#141711]" />
 
-                <div className="absolute -left-44 top-[-18rem] size-[34rem] rounded-full bg-[#3E620C]/45 blur-[130px]" />
+                <div className="drift absolute -left-44 top-[-18rem] size-[34rem] rounded-full bg-[#3E620C]/45 blur-[130px]" />
 
                 <div className="absolute right-[-14rem] top-[-14rem] size-[32rem] rounded-full bg-[#9B8E2F]/30 blur-[135px]" />
 

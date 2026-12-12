@@ -99,14 +99,14 @@ const GOLD = "text-[#9B8E2F] dark:text-[#D9C95A]";
 
 export default function ProjectsSection() {
     return (
-        <section id="projects" className="relative isolate scroll-m-28 py-12 sm:py-16 lg:py-20">
+        <section id="projects" className="relative isolate scroll-m-28 overflow-x-clip py-12 sm:py-16 lg:py-20">
             <HoverGrid />
             <DoodleFilter />
 
             <div className="section-shell relative">
                 {/* Soft glows sit behind the glass cards so the blur is visible */}
-                <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-40 h-72 w-72 -translate-x-[120%] rounded-full bg-[#AFCB63]/25 blur-3xl dark:bg-[#AFCB63]/12" />
-                <div aria-hidden="true" className="pointer-events-none absolute right-1/2 top-[55%] h-72 w-72 translate-x-[130%] rounded-full bg-[#C9B94A]/20 blur-3xl dark:bg-[#C9B94A]/10" />
+                <div aria-hidden="true" className="drift pointer-events-none absolute left-1/2 top-40 h-72 w-72 -translate-x-[120%] rounded-full bg-[#AFCB63]/25 blur-3xl dark:bg-[#AFCB63]/12" />
+                <div aria-hidden="true" className="drift pointer-events-none absolute right-1/2 top-[55%] h-72 w-72 translate-x-[130%] rounded-full bg-[#C9B94A]/20 blur-3xl dark:bg-[#C9B94A]/10" />
 
                 {/* Hand-drawn doodles beside the cards (wide screens only) */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
@@ -192,7 +192,7 @@ export default function ProjectsSection() {
 
                                             <div className="mt-auto pt-4">
                                                 <Link to={detailHref} className="work-card-cta group/cta">
-                                                    View project
+                                                    View case study
                                                     <ArrowUpRightIcon className="size-3.5 transition-transform duration-200 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
                                                 </Link>
                                             </div>

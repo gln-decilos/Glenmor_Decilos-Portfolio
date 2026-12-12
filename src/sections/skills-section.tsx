@@ -140,11 +140,11 @@ export default function SkillsSection() {
             <div aria-hidden="true" className="absolute inset-0 -z-20">
                 <div className="absolute inset-0 bg-[#10130D]" />
 
-                <div className="absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#558203]/45 blur-[130px]" />
+                <div className="drift absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#558203]/45 blur-[130px]" />
 
                 <div className="absolute left-1/2 top-[12%] size-[44rem] -translate-x-1/2 rounded-full bg-[#86A52A]/28 blur-[150px]" />
 
-                <div className="absolute -right-44 top-[18%] size-[36rem] rounded-full bg-[#FFF8B9]/14 blur-[145px]" />
+                <div className="drift absolute -right-44 top-[18%] size-[36rem] rounded-full bg-[#FFF8B9]/14 blur-[145px]" />
 
                 <div className="absolute bottom-[-20rem] left-[18%] size-[48rem] rounded-full bg-[#070A06]/85 blur-[170px]" />
 
