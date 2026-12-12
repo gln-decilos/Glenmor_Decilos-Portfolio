@@ -1,5 +1,7 @@
 import { ArrowUpRightIcon, MailIcon, SendIcon } from "lucide-react";
+import type { CSSProperties } from "react";
 import Reveal from "../components/reveal";
+import SplitText from "../components/split-text";
 
 type SocialLink = {
     name: string;
@@ -112,11 +114,11 @@ export default function ContactSection() {
             <div aria-hidden="true" className="absolute inset-0 -z-20">
                 <div className="absolute inset-0 bg-[#141711]" />
 
-                <div className="drift absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#3E620C]/60 blur-[130px]" />
+                <div className="absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#3E620C]/60 blur-[130px]" />
 
                 <div className="absolute left-[30%] top-[8%] size-[42rem] rounded-full bg-[#6B7F20]/40 blur-[150px]" />
 
-                <div className="drift absolute -right-44 top-[12%] size-[38rem] rounded-full bg-[#9B8E2F]/40 blur-[145px]" />
+                <div className="absolute -right-44 top-[12%] size-[38rem] rounded-full bg-[#9B8E2F]/40 blur-[145px]" />
 
                 <div className="absolute bottom-[-20rem] left-[12%] size-[50rem] rounded-full bg-[#202716]/75 blur-[175px]" />
 
@@ -129,7 +131,7 @@ export default function ContactSection() {
             />
 
             <div className="section-shell relative z-10">
-                <Reveal>
+                <Reveal variant="fade">
                     <div className="grid gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:items-end lg:gap-16">
                         <div>
                             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#EFEDE6]/[0.045] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#EFEDE6]/85 backdrop-blur-md">
@@ -138,10 +140,12 @@ export default function ContactSection() {
                             </div>
 
                             <h2 className="mt-6 max-w-xl text-4xl font-bold leading-[0.98] tracking-[-0.065em] text-[#EFEDE6] sm:text-5xl lg:text-6xl">
-                                Let&apos;s build something{" "}
-                                <span className="bg-gradient-to-r from-[#C8DB8A] via-[#FFF8B9] to-[#AFCB63] bg-clip-text text-transparent">
-                                    meaningful together.
-                                </span>
+                                <SplitText text="Let’s build something " />
+                                <SplitText
+                                    text="meaningful together."
+                                    start={3}
+                                    className="bg-gradient-to-r from-[#C8DB8A] via-[#FFF8B9] to-[#AFCB63] bg-clip-text text-transparent"
+                                />
                             </h2>
 
                             <p className="mt-6 max-w-md text-[0.96rem] leading-7 text-[#EFEDE6]/70 sm:text-lg">
@@ -158,10 +162,11 @@ export default function ContactSection() {
                             </a>
                         </div>
 
-                        <div className="border-y border-white/15">
-                            {socialLinks.map((social) => (
+                        <div className="stagger-children border-y border-white/15">
+                            {socialLinks.map((social, index) => (
                                 <a
                                     key={social.name}
+                                    style={{ "--si": index } as CSSProperties}
                                     href={social.href}
                                     target={
                                         social.href.startsWith("mailto:")

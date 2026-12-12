@@ -26,7 +26,7 @@ const petal = (len: number, wide: number) =>
 
 const PETAL_LENGTHS = [38, 34, 40, 33, 37, 41, 35, 39];
 
-function Doodle({ kind, className = "", delay = 0 }: { kind: DoodleKind; className?: string; delay?: number }) {
+function Doodle({ kind, className = "", delay = 0, parallax }: { kind: DoodleKind; className?: string; delay?: number; parallax?: number }) {
     const common = {
         viewBox: "0 0 100 100",
         "aria-hidden": true,
@@ -37,6 +37,7 @@ function Doodle({ kind, className = "", delay = 0 }: { kind: DoodleKind; classNa
         strokeLinejoin: "round" as const,
         className: `doodle ${className}`,
         style: { animationDelay: `${delay}s` },
+        ...(parallax ? { "data-parallax-y": parallax } : {}),
     };
 
     if (kind === "flower" || kind === "flower6") {
@@ -105,17 +106,17 @@ export default function ProjectsSection() {
 
             <div className="section-shell relative">
                 {/* Soft glows sit behind the glass cards so the blur is visible */}
-                <div aria-hidden="true" className="drift pointer-events-none absolute left-1/2 top-40 h-72 w-72 -translate-x-[120%] rounded-full bg-[#AFCB63]/25 blur-3xl dark:bg-[#AFCB63]/12" />
-                <div aria-hidden="true" className="drift pointer-events-none absolute right-1/2 top-[55%] h-72 w-72 translate-x-[130%] rounded-full bg-[#C9B94A]/20 blur-3xl dark:bg-[#C9B94A]/10" />
+                <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-40 h-72 w-72 -translate-x-[120%] rounded-full bg-[#AFCB63]/25 blur-3xl dark:bg-[#AFCB63]/12" />
+                <div aria-hidden="true" className="pointer-events-none absolute right-1/2 top-[55%] h-72 w-72 translate-x-[130%] rounded-full bg-[#C9B94A]/20 blur-3xl dark:bg-[#C9B94A]/10" />
 
                 {/* Hand-drawn doodles beside the cards (wide screens only) */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
-                    <Doodle kind="flower" delay={0} className={`absolute -left-8 -top-8 size-24 ${LIME}`} />
-                    <Doodle kind="daisy" delay={0.6} className={`absolute -right-6 top-[6%] size-24 rotate-12 ${GOLD}`} />
-                    <Doodle kind="squiggle" delay={2} className={`absolute left-0 top-[34%] h-12 w-24 ${LIME}`} />
-                    <Doodle kind="star" delay={0.9} className={`absolute right-2 top-[44%] size-10 -rotate-6 ${LIME}`} />
-                    <Doodle kind="spiral" delay={1.6} className={`absolute -left-2 top-[70%] size-16 ${GOLD}`} />
-                    <Doodle kind="flower6" delay={1.1} className={`absolute -right-5 top-[78%] size-20 rotate-12 ${LIME}`} />
+                    <Doodle kind="flower" delay={0} parallax={-60} className={`absolute -left-8 -top-8 size-24 ${LIME}`} />
+                    <Doodle kind="daisy" delay={0.6} parallax={70} className={`absolute -right-6 top-[6%] size-24 rotate-12 ${GOLD}`} />
+                    <Doodle kind="squiggle" delay={2} parallax={-45} className={`absolute left-0 top-[34%] h-12 w-24 ${LIME}`} />
+                    <Doodle kind="star" delay={0.9} parallax={55} className={`absolute right-2 top-[44%] size-10 -rotate-6 ${LIME}`} />
+                    <Doodle kind="spiral" delay={1.6} parallax={-65} className={`absolute -left-2 top-[70%] size-16 ${GOLD}`} />
+                    <Doodle kind="flower6" delay={1.1} parallax={80} className={`absolute -right-5 top-[78%] size-20 rotate-12 ${LIME}`} />
                 </div>
 
                 <div className="relative z-10 mx-auto max-w-4xl">
@@ -138,7 +139,7 @@ export default function ProjectsSection() {
                             const name = project.shortTitle ?? project.title;
 
                             return (
-                                <Reveal key={project.slug} delay={Math.min(index, 3) * 80}>
+                                <Reveal key={project.slug} variant={index % 2 === 0 ? "left" : "right"}>
                                     <article className="work-card group">
                                         <Link to={detailHref} aria-label={`Open ${name}`} className="work-card-media">
                                             {project.image ? (
@@ -147,7 +148,8 @@ export default function ProjectsSection() {
                                                     alt={project.title}
                                                     loading="lazy"
                                                     decoding="async"
-                                                    className="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.04]"
+                                                    data-parallax-fill=".08"
+                                                    className="parallax-fill absolute inset-0 h-full w-full object-cover"
                                                 />
                                             ) : (
                                                 <div className="absolute inset-0 grid place-items-center text-sm text-zinc-400">

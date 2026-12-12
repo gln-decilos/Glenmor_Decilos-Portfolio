@@ -10,6 +10,8 @@ import ContactSection from "./sections/contact-section";
 import LogoDesignSection from "./sections/logo-design-section";
 import LenisScroll from "./components/lenis";
 import ProjectDetailPage from "./pages/project-detail-page";
+import ScrollProgress from "./components/scroll-progress";
+import ScrollEffects from "./components/scroll-effects";
 
 function HomePage() {
     return (
@@ -30,6 +32,8 @@ export default function App() {
 
     return (
         <>
+            <ScrollProgress />
+            <ScrollEffects />
             <LenisScroll />
             <Navbar />
             {/* keyed by path so every page change fades/rises in */}

@@ -1,3 +1,6 @@
+import Reveal from "../components/reveal";
+import SplitText from "../components/split-text";
+
 type LogoDesign = {
     image: string;
     alt: string;
@@ -45,7 +48,7 @@ export default function LogoDesignSection() {
             <div aria-hidden="true" className="absolute inset-0 -z-20">
                 <div className="absolute inset-0 bg-[#141711]" />
 
-                <div className="drift absolute -left-44 top-[-18rem] size-[34rem] rounded-full bg-[#3E620C]/45 blur-[130px]" />
+                <div className="absolute -left-44 top-[-18rem] size-[34rem] rounded-full bg-[#3E620C]/45 blur-[130px]" />
 
                 <div className="absolute right-[-14rem] top-[-14rem] size-[32rem] rounded-full bg-[#9B8E2F]/30 blur-[135px]" />
 
@@ -61,23 +64,21 @@ export default function LogoDesignSection() {
             />
 
             <div className="relative z-10 mx-auto max-w-6xl">
-                <div className="mb-6 text-center">
+                <Reveal variant="fade" className="mb-6 text-center">
                     <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#DDE7B7]/85">
                         Visual Marks
                     </p>
 
                     <h2 className="mt-3 text-2xl font-bold tracking-[-0.045em] text-[#EFEDE6] sm:text-3xl">
-                        Logo concepts and{" "}
-                        <span className="dark-section-accent-heading">
-                            identity pieces.
-                        </span>
+                        <SplitText text="Logo concepts and " />
+                        <SplitText text="identity pieces." start={3} className="dark-section-accent-heading" />
                     </h2>
 
                     <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#EFEDE6]/62">
                         Logo concepts and identity pieces I’ve created while
                         exploring brand personality, style, and visual direction.
                     </p>
-                </div>
+                </Reveal>
 
                 <div className="relative mx-auto w-full overflow-hidden border-y border-white/15">
                     {/* Continuous white logo strip */}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRightIcon, BadgeCheckIcon, Building2Icon, CalendarDaysIcon, XIcon } from "lucide-react";
 import Reveal from "../components/reveal";
 import HoverGrid from "../components/hover-grid";
+import SplitText from "../components/split-text";
 
 type Certificate = {
     title: string;
@@ -96,7 +97,7 @@ function CertificateCard({ certificate, onView }: { certificate: Certificate; on
         <article className="surface-card group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/8">
             <button type="button" onClick={() => onView(certificate)} className="flex h-full w-full flex-col text-left" aria-label={`View ${certificate.title}`}>
                 <div className="relative aspect-[1.43] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
-                    <img src={certificate.image} alt={`${certificate.title} certificate`} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]" loading="lazy" />
+                    <img src={certificate.image} alt={`${certificate.title} certificate`} data-parallax-fill=".06" className="parallax-fill h-full w-full object-cover" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
                     <span className="absolute bottom-4 right-4 grid size-9 place-items-center rounded-full bg-[var(--accent)] text-zinc-950 opacity-0 transition duration-300 group-hover:opacity-100">
                         <ArrowUpRightIcon className="size-4" />
@@ -143,7 +144,7 @@ export default function CertificatesSection() {
             <section id="certificates" className="relative isolate scroll-m-28 py-20 sm:py-28">
                 <HoverGrid />
                 <div className="section-shell">
-                    <Reveal className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 sm:flex-row sm:items-end">
+                    <Reveal variant="fade" className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 sm:flex-row sm:items-end">
     <div>
         <div className="inline-flex items-center gap-2 rounded-full border border-[#39452A] bg-[#26301A] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#DDE7B7] shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#EFEDE6]/[0.045] dark:text-[#DDE7B7]">
             <BadgeCheckIcon className="size-3.5 text-[#DDE7B7]" />
@@ -151,10 +152,8 @@ export default function CertificatesSection() {
         </div>
 
         <h2 className="mt-6 max-w-3xl text-4xl font-bold leading-[0.98] tracking-[-0.065em] text-zinc-950 sm:text-5xl lg:text-6xl dark:text-[#EFEDE6]">
-            Learning, applied and{" "}
-            <span className="accent-heading">
-                recognized.
-            </span>
+            <SplitText text="Learning, applied and " />
+            <SplitText text="recognized." start={4} className="accent-heading" />
         </h2>
     </div>
 
@@ -165,7 +164,7 @@ export default function CertificatesSection() {
 </Reveal>
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                         {certificates.map((certificate, index) => (
-                            <Reveal key={certificate.title} delay={index * 80}>
+                            <Reveal key={certificate.title} delay={(index % 4) * 90}>
                                 <CertificateCard certificate={certificate} onView={setSelectedCertificate} />
                             </Reveal>
                         ))}

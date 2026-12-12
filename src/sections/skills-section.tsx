@@ -16,8 +16,9 @@ import {
     Table2Icon,
     WindIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Reveal from "../components/reveal";
+import SplitText from "../components/split-text";
 
 type Skill = {
     name: string;
@@ -140,11 +141,11 @@ export default function SkillsSection() {
             <div aria-hidden="true" className="absolute inset-0 -z-20">
                 <div className="absolute inset-0 bg-[#10130D]" />
 
-                <div className="drift absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#558203]/45 blur-[130px]" />
+                <div className="absolute -left-44 -top-44 size-[38rem] rounded-full bg-[#558203]/45 blur-[130px]" />
 
                 <div className="absolute left-1/2 top-[12%] size-[44rem] -translate-x-1/2 rounded-full bg-[#86A52A]/28 blur-[150px]" />
 
-                <div className="drift absolute -right-44 top-[18%] size-[36rem] rounded-full bg-[#FFF8B9]/14 blur-[145px]" />
+                <div className="absolute -right-44 top-[18%] size-[36rem] rounded-full bg-[#FFF8B9]/14 blur-[145px]" />
 
                 <div className="absolute bottom-[-20rem] left-[18%] size-[48rem] rounded-full bg-[#070A06]/85 blur-[170px]" />
 
@@ -157,7 +158,7 @@ export default function SkillsSection() {
             />
 
             <div className="section-shell relative z-10">
-                <Reveal className="mb-14 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end">
+                <Reveal variant="fade" className="mb-14 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end">
                     <div>
                         <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#EFEDE6]/[0.045] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#EFEDE6]/85 backdrop-blur-md">
                             <Code2Icon className="size-3.5 text-[#DDE7B7]" />
@@ -165,10 +166,12 @@ export default function SkillsSection() {
                         </div>
 
                         <h2 className="mt-6 max-w-3xl text-4xl font-bold leading-[0.98] tracking-[-0.065em] text-[#EFEDE6] sm:text-5xl lg:text-6xl">
-                            Tools I use to create{" "}
-                            <span className="bg-gradient-to-r from-[#DDE7B7] via-[#FFF8B9] to-[#C8DB8A] bg-clip-text text-transparent">
-                                better digital experiences.
-                            </span>
+                            <SplitText text="Tools I use to create " />
+                            <SplitText
+                                text="better digital experiences."
+                                start={5}
+                                className="bg-gradient-to-r from-[#DDE7B7] via-[#FFF8B9] to-[#C8DB8A] bg-clip-text text-transparent"
+                            />
                         </h2>
                     </div>
 
@@ -179,11 +182,12 @@ export default function SkillsSection() {
                     </p>
                 </Reveal>
 
-                <Reveal delay={100}>
-                    <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3 sm:gap-4">
-                        {skills.map((skill) => (
+                <Reveal variant="fade" delay={100}>
+                    <div className="stagger-children mx-auto flex max-w-6xl flex-wrap justify-center gap-3 sm:gap-4">
+                        {skills.map((skill, index) => (
                             <div
                                 key={skill.name}
+                                style={{ "--si": index } as CSSProperties}
                                 className="group inline-flex min-w-[10.5rem] items-center justify-center gap-2.5 rounded-full border border-white/20 bg-black/15 px-5 py-3 text-sm font-semibold text-[#EFEDE6] shadow-[0_10px_28px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#C8DB8A]/55 hover:bg-[#EFEDE6]/[0.08] hover:shadow-[0_18px_34px_rgba(0,0,0,0.35)]"
                             >
                                 <span
