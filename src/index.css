@@ -44,12 +44,15 @@
 
     html {
         scroll-behavior: smooth;
+        overflow-x: clip;
         background: var(--canvas);
     }
 
     body {
         min-width: 320px;
         overflow-x: hidden;
+        overflow-x: clip;
+        max-width: 100%;
         background:
             radial-gradient(circle at 84% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 31rem),
             radial-gradient(circle at -12% 24%, color-mix(in srgb, #558203 8%, transparent), transparent 27rem),
